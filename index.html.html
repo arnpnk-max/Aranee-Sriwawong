@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriCare | ระบบประเมินภาวะโภชนาการ</title>
+<style>
+:root{--p:#ff2f9f;--p2:#8b3dff;--bg:#fbf7ff;--ink:#24152f;--muted:#76677e;--line:#eadcf0;--white:#fff;--green:#16a34a;--yellow:#d97706;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai",Inter,system-ui,sans-serif;background:linear-gradient(135deg,#fff8fc,#f7f0ff);color:var(--ink)}
+button,input,select{font:inherit}.hidden{display:none!important}.login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(135deg,#6d28d9,#ec4899);padding:20px}.login-card{width:min(430px,100%);background:#fff;border-radius:30px;padding:36px;box-shadow:0 30px 90px #3b076455}.logo{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:29px;font-weight:900;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 10px 25px #ff2f9f44}.login-card h1{margin:18px 0 4px;font-size:28px}.login-card p{margin:0 0 25px;color:var(--muted)}label{font-size:13px;font-weight:700}input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:0;margin:7px 0 15px}input:focus,select:focus{border-color:#b77cff;box-shadow:0 0 0 4px #b77cff20}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}.full{width:100%}.error{min-height:20px;color:var(--red);font-size:13px}
+.app{min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 16px;background:linear-gradient(180deg,#6d28d9,#9b3df2 45%,#ff2f9f);color:#fff}.brand{font-size:21px;font-weight:900;padding:8px 12px 28px}.brand small{display:block;font-size:10px;font-weight:500;opacity:.75;margin-top:4px}.nav button{display:block;width:100%;border:0;background:transparent;color:#fff;text-align:left;padding:13px 14px;border-radius:13px;margin:3px 0;cursor:pointer}.nav button.active,.nav button:hover{background:#ffffff24}.logout{position:absolute;left:16px;right:16px;bottom:22px;background:#ffffff18;border:1px solid #ffffff44;color:#fff;padding:11px;border-radius:12px;cursor:pointer}.main{margin-left:250px;padding:28px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.top h1{margin:0;font-size:28px}.top p{margin:4px 0;color:var(--muted)}.online{padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:30px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px #5b217a0d}.stat{overflow:hidden}.label{font-size:13px;color:var(--muted)}.num{font-size:31px;font-weight:900;margin-top:6px}.section{margin-top:18px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.section h2{font-size:17px;margin:0 0 14px}.bar{height:11px;background:#f1e8f4;border-radius:20px;overflow:hidden;margin:6px 0 13px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:20px}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar input{width:280px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 16px}.form-grid .wide{grid-column:1/-1}.actions{display:flex;gap:10px;margin-top:8px}.secondary{background:#f5edf8;color:#5b21b6}.danger{background:#fee2e2;color:#b91c1c}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid #f0e7f1;text-align:left;white-space:nowrap}th{color:var(--muted);font-weight:700}.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.ok{background:#dcfce7;color:#15803d}.risk{background:#fef3c7;color:#a16207}.bad{background:#fee2e2;color:#b91c1c}.toast{position:fixed;right:22px;bottom:22px;background:#24152f;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 15px 40px #0003;display:none;z-index:100}.modal{position:fixed;inset:0;background:#24152f88;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;padding:24px}.close{float:right;border:0;background:#f4edf7;border-radius:10px;padding:7px 11px;cursor:pointer}
+@media(max-width:1000px){.side{width:72px}.brand{font-size:0;text-align:center}.brand small,.nav span,.logout span{display:none}.main{margin-left:72px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.main{padding:16px}.grid,.two,.form-grid{grid-template-columns:1fr}.top{align-items:flex-start;gap:10px;flex-direction:column}.toolbar input{width:100%}}
+</style>
+</head>
+<body>
+<div id="login" class="login"><div class="login-card">
+<div class="logo">♥</div><h1>NutriCare</h1><p>ระบบประเมินภาวะโภชนาการ</p>
+<label>ชื่อผู้ใช้</label><input id="username" autocomplete="username" placeholder="admin">
+<label>รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" placeholder="••••">
+<div id="loginError" class="error"></div><button class="btn primary full" id="loginBtn" onclick="doLogin()">เข้าสู่ระบบ</button>
+</div></div>
+
+<div id="app" class="app hidden">
+<aside class="side"><div class="brand">♥ NutriCare<small>Nutrition Assessment Platform</small></div>
+<div class="nav">
+<button class="active" onclick="view('dashboard',this)">▣ <span>Dashboard</span></button>
+<button onclick="view('assessment',this)">＋ <span>เพิ่มการประเมิน</span></button>
+<button onclick="view('people',this)">♙ <span>รายชื่อผู้รับการประเมิน</span></button>
+<button onclick="refreshAll()">↻ <span>รีเฟรชข้อมูล</span></button>
+</div><button class="logout" onclick="logout()">↪ <span>ออกจากระบบ</span></button></aside>
+<main class="main">
+<header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">ภาพรวมสถานการณ์ภาวะโภชนาการ</p></div><div class="online">● ระบบออนไลน์</div></header>
+
+<section id="dashboard" class="view active">
+<div class="grid">
+<div class="card stat"><div class="label">ผู้รับการประเมินทั้งหมด</div><div class="num" id="total">0</div></div>
+<div class="card stat"><div class="label">ภาวะปกติ</div><div class="num" id="normal">0</div></div>
+<div class="card stat"><div class="label">เสี่ยง / ต้องติดตาม</div><div class="num" id="risk">0</div></div>
+<div class="card stat"><div class="label">ผิดปกติ</div><div class="num" id="abnormal">0</div></div>
+</div>
+<div class="two section"><div class="card"><h2>สัดส่วนผลการประเมิน</h2>
+<div>ปกติ <b id="normalPct">0%</b></div><div class="bar"><i id="normalBar" style="width:0%"></i></div>
+<div>เสี่ยง / ต้องติดตาม <b id="riskPct">0%</b></div><div class="bar"><i id="riskBar" style="width:0%"></i></div>
+<div>ผิดปกติ <b id="badPct">0%</b></div><div class="bar"><i id="badBar" style="width:0%"></i></div></div>
+<div class="card"><h2>ภาพรวมล่าสุด</h2><p id="lastUpdate" style="color:var(--muted);line-height:1.8">กำลังโหลดข้อมูล...</p></div></div>
+</section>
+
+<section id="assessment" class="view"><div class="card"><h2>บันทึกการประเมินภาวะโภชนาการ</h2>
+<div class="form-grid">
+<div><label>รหัสผู้รับบริการ *</label><input id="f_id" placeholder="เช่น NC001"></div>
+<div><label>ชื่อ-นามสกุล *</label><input id="f_name" placeholder="ชื่อผู้รับบริการ"></div>
+<div><label>อายุ (ปี)</label><input id="f_age" type="number" min="0" placeholder="อายุ"></div>
+<div><label>เพศ</label><select id="f_sex"><option value="">เลือกเพศ</option><option>หญิง</option><option>ชาย</option><option>อื่นๆ</option></select></div>
+<div><label>น้ำหนัก (กก.) *</label><input id="f_weight" type="number" min="0" step="0.1" oninput="calcBMI()"></div>
+<div><label>ส่วนสูง (ซม.) *</label><input id="f_height" type="number" min="0" step="0.1" oninput="calcBMI()"></div>
+<div><label>BMI (คำนวณอัตโนมัติ)</label><input id="f_bmi" readonly></div>
+<div><label>ผลประเมิน *</label><select id="f_result"><option value="">เลือกระดับ</option><option>ปกติ</option><option>เสี่ยง/ต้องติดตาม</option><option>ผิดปกติ</option></select></div>
+<div class="wide"><label>หมายเหตุ / ข้อเสนอแนะ</label><input id="f_note" placeholder="รายละเอียดเพิ่มเติม"></div>
+</div><div class="actions"><button class="btn primary" onclick="saveAssessment()">บันทึกข้อมูล</button><button class="btn secondary" onclick="clearForm()">ล้างข้อมูล</button></div></div></section>
+
+<section id="people" class="view"><div class="card"><div class="toolbar"><input id="search" placeholder="ค้นหาชื่อ / รหัส / ผลประเมิน..." oninput="renderTable()"><button class="btn secondary" onclick="refreshAll()">รีเฟรช</button></div>
+<div style="overflow:auto"><table><thead><tr><th>วันที่</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>เพศ</th><th>BMI</th><th>ผลประเมิน</th><th>หมายเหตุ</th></tr></thead><tbody id="tbody"></tbody></table></div></div></section>
+</main></div><div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================
+   1) นำ Web App URL ของ Google Apps Script มาใส่ตรงนี้
+   ========================================================= */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbySAUODaN2Muxj9mWG7B-pLnHsw0ybc8-TsDpfeSnbYd0xSySTGoPm_823woAj-nVbapA/exec";
+let token=sessionStorage.getItem("nutri_token")||"", rows=[];
+
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2500)}
+function configured(){return GAS_URL && !GAS_URL.startsWith("PUT_")}
+async function api(action,data={}){
+ if(!configured()) throw new Error("ยังไม่ได้ใส่ GAS_URL");
+ const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token,...data})});
+ const j=await r.json(); if(!j.ok) throw new Error(j.error||"เกิดข้อผิดพลาด"); return j;
+}
+async function doLogin(){
+ const u=$("username").value.trim(),p=$("password").value;
+ $("loginError").textContent="";
+ if(!u||!p){$("loginError").textContent="กรุณากรอกชื่อผู้ใช้และรหัสผ่าน";return}
+ $("loginBtn").disabled=true;$("loginBtn").textContent="กำลังตรวจสอบ...";
+ try{
+   if(configured()){const j=await api("login",{username:u,password:p});token=j.token;sessionStorage.setItem("nutri_token",token)}
+   else {if(u!=="admin"||p!=="1234") throw new Error("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");token="demo"}
+   $("login").classList.add("hidden");$("app").classList.remove("hidden");refreshAll();
+ }catch(e){$("loginError").textContent=e.message}
+ finally{$("loginBtn").disabled=false;$("loginBtn").textContent="เข้าสู่ระบบ"}
+}
+async function refreshAll(){try{rows=configured()?(await api("list")).data:demoRows();updateDash();renderTable();$("lastUpdate").textContent="ข้อมูลล่าสุด "+new Date().toLocaleString("th-TH")}catch(e){toast(e.message)}}
+function demoRows(){return [{date:"30/08/2026",id:"NC001",name:"ตัวอย่าง ผู้รับบริการ",age:35,sex:"หญิง",bmi:"21.8",result:"ปกติ",note:""},{date:"30/08/2026",id:"NC002",name:"ตัวอย่าง สอง",age:52,sex:"ชาย",bmi:"28.4",result:"เสี่ยง/ต้องติดตาม",note:"ติดตามน้ำหนัก"}]}
+function view(id,btn){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));btn?.classList.add("active");$("pageTitle").textContent=id==="dashboard"?"Dashboard":id==="assessment"?"เพิ่มการประเมิน":"รายชื่อผู้รับการประเมิน";$("pageSub").textContent=id==="dashboard"?"ภาพรวมสถานการณ์ภาวะโภชนาการ":id==="assessment"?"บันทึกข้อมูลผู้รับการประเมิน":"ค้นหาและตรวจสอบประวัติการประเมิน"}
+function updateDash(){let n=rows.length,a=rows.filter(x=>/^ปกติ|normal$/i.test(String(x.result||""))).length,b=rows.filter(x=>/เสี่ยง|ติดตาม|risk/i.test(String(x.result||""))).length,c=n-a-b;$("total").textContent=n;$("normal").textContent=a;$("risk").textContent=b;$("abnormal").textContent=c;percent("normal",a,n);percent("risk",b,n);percent("bad",c,n)}
+function percent(k,v,n){let p=n?Math.round(v/n*100):0;$(k+"Pct").textContent=p+"%";$(k+"Bar").style.width=p+"%"}
+function renderTable(){let q=($("search")?.value||"").toLowerCase(),a=rows.filter(x=>Object.values(x).join(" ").toLowerCase().includes(q));$("tbody").innerHTML=a.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.id)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.age)}</td><td>${esc(x.sex)}</td><td>${esc(x.bmi)}</td><td><span class="pill ${/^ปกติ|normal$/i.test(String(x.result||""))?"ok":/เสี่ยง|ติดตาม|risk/i.test(String(x.result||""))?"risk":"bad"}">${esc(x.result)}</span></td><td>${esc(x.note)}</td></tr>`).join("")||'<tr><td colspan="8" style="text-align:center;padding:30px;color:#76677e">ไม่พบข้อมูล</td></tr>'}
+function calcBMI(){let w=parseFloat($("f_weight").value),h=parseFloat($("f_height").value);$("f_bmi").value=w>0&&h>0?(w/Math.pow(h/100,2)).toFixed(1):""}
+function clearForm(){["f_id","f_name","f_age","f_weight","f_height","f_bmi","f_note"].forEach(x=>$(x).value="");$("f_sex").value="";$("f_result").value=""}
+async function saveAssessment(){
+ const d={date:new Date().toISOString(),id:$("f_id").value.trim(),name:$("f_name").value.trim(),age:$("f_age").value,sex:$("f_sex").value,weight:$("f_weight").value,height:$("f_height").value,bmi:$("f_bmi").value,result:$("f_result").value,note:$("f_note").value.trim()};
+ if(!d.id||!d.name||!d.weight||!d.height||!d.result){toast("กรุณากรอกข้อมูลที่มี * ให้ครบ");return}
+ try{if(configured()) await api("save",{data:d});else rows.unshift({...d,date:new Date().toLocaleDateString("th-TH")});clearForm();toast("บันทึกข้อมูลสำเร็จ");await refreshAll();}catch(e){toast(e.message)}
+}
+function logout(){sessionStorage.removeItem("nutri_token");location.reload()}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&$("login")&&!$("login").classList.contains("hidden"))doLogin()});
+if(token){$("login").classList.add("hidden");$("app").classList.remove("hidden");refreshAll()}
+</script>
+</body></html>
